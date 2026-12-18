@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juan Sergio Lora Ruiz</title>
+  <meta name="claude:search" content="Currículum online de una sola página de un administrador de sistemas, con estética de plano técnico. Una gráfica interactiva de su carrera muestra experiencia, formación y certificaciones; al seleccionar una barra se ve el detalle. Incluye perfil y contacto. También: CV web, carta de presentación.">
+  <meta name="description" content="Juan Sergio Lora Ruiz, administrador de sistemas. Técnico Superior en ASIR y DAW con experiencia en soporte técnico. Sevilla.">
+  <meta name="author" content="Juan Sergio Lora Ruiz">
+  <meta property="og:title" content="Juan Sergio Lora Ruiz · Administrador de Sistemas">
+  <meta property="og:description" content="Técnico Superior en ASIR y DAW. Soporte técnico, sistemas Windows y Linux, redes y virtualización.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main>
+
+    <!-- ============ INICIO ============ -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="meta mono"><span class="dot" aria-hidden="true"></span> <span id="status"></span><span class="sep" aria-hidden="true">·</span><span id="location"></span></p>
+          <h1>Juan Sergio Lora Ruiz</h1>
+          <p class="hero__focus" id="focus"></p>
+          <p class="hero__intro">
+            Técnico Superior en ASIR y DAW, con experiencia en soporte técnico, gestión de incidencias
+            y atención a usuarios en proyectos para Bankinter y la DGT.
+          </p>
+          <div class="hero__cta">
+            <button type="button" class="btn" id="copyMail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar correo</button>
+            <a class="btn btn--line" id="cvLink" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar CV</a>
+          </div>
+          <p class="mail__ok mono" id="copyOk" role="status"></p>
+        </div>
+
+        <!-- Gráfica interactiva: experiencia, formación y certificaciones (se genera desde data.js) -->
+        <figure class="plan" aria-labelledby="planTitle">
+          <p class="plan__title" id="planTitle">Carrera profesional <span class="mono">2019 — hoy</span></p>
+          <div class="legend mono" aria-hidden="true">
+            <span class="k exp"></span>Experiencia
+            <span class="k prac"></span>Prácticas
+            <span class="k edu"></span>Formación
+            <span class="k cert"></span>Certificaciones
+          </div>
+          <div class="chart" id="chart" role="listbox" aria-label="Selecciona una etapa para ver el detalle"></div>
+          <div class="detail" id="detail" aria-live="polite"></div>
+
+          <dl class="titleblock mono">
+            <div><dt>Autor</dt><dd>J. S. Lora Ruiz</dd></div>
+            <div><dt>Doc.</dt><dd>CV-01</dd></div>
+            <div><dt>Rev.</dt><dd id="rev"></dd></div>
+            <div><dt>Escala</dt><dd>1:1</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PERFIL ============ -->
+    <section class="sec" id="perfil">
+      <div class="wrap sec__grid">
+        <header class="sec__head">
+          <p class="mono idx">A</p>
+          <h2>Perfil</h2>
+          <dl class="facts">
+            <div><dt class="mono">Idiomas</dt><dd id="langs"></dd></div>
+            <div><dt class="mono">Contacto</dt><dd>
+              <span class="mono" id="mailAddr"></span>
+              <span class="links"><a id="liLink" href="#" target="_blank" rel="noopener">LinkedIn ↗</a><a id="ghLink" href="#" target="_blank" rel="noopener">GitHub ↗</a></span>
+            </dd></div>
+          </dl>
+        </header>
+        <div class="about" id="about"></div>
+      </div>
+    </section>
+
+    <!-- Solo se ve al imprimir: el CV completo en lista -->
+    <section class="print-only wrap" aria-hidden="true">
+      <h2>Experiencia</h2><ol class="tl" id="pExp"></ol>
+      <h2>Formación</h2><ol class="tl" id="pEdu"></ol>
+      <h2>Certificaciones</h2><ul class="certs" id="pCerts"></ul>
+      <h2>Competencias</h2><ul class="certs" id="pSkills"></ul>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in mono">
+      <span>© <span id="year"></span> Juan Sergio Lora Ruiz</span>
+      <span>Imprime esta página para obtener el CV en PDF</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

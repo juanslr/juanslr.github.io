@@ -1,0 +1,6 @@
+Coloca aquí tu CV en PDF con el nombre:
+
+    CV-Juan-Sergio-Lora.pdf
+
+El botón "Descargar CV" de la web apunta a este archivo.
+Si usas otro nombre, cámbialo también en index.html (busca "Descargar CV").
